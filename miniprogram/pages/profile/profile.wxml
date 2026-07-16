@@ -1,0 +1,107 @@
+<!-- pages/profile/profile.wxml -->
+<view class="container">
+
+  <!-- 已登录 -->
+  <block wx:if="{{userInfo}}">
+    <!-- 用户信息卡片 -->
+    <view class="user-card">
+      <view class="user-avatar">
+        <text class="avatar-text">{{userInfo.nickname[0] || 'U'}}</text>
+      </view>
+      <view class="user-info">
+        <view class="user-name">{{userInfo.nickname}}</view>
+        <view class="user-id">ID: {{userInfo.id}}</view>
+      </view>
+    </view>
+
+    <!-- 功能菜单 -->
+    <view class="menu-list">
+      <view class="menu-item" bindtap="checkBackend">
+        <text class="menu-icon">🔗</text>
+        <text class="menu-text">检测后端连接</text>
+        <text class="menu-arrow">›</text>
+      </view>
+
+      <view class="menu-item">
+        <text class="menu-icon">📖</text>
+        <text class="menu-text">学习记录</text>
+        <text class="menu-arrow">›</text>
+      </view>
+
+      <view class="menu-item">
+        <text class="menu-icon">📊</text>
+        <text class="menu-text">情绪报告</text>
+        <text class="menu-arrow">›</text>
+      </view>
+
+      <view class="menu-item">
+        <text class="menu-icon">⚙️</text>
+        <text class="menu-text">设置</text>
+        <text class="menu-arrow">›</text>
+      </view>
+
+      <view class="menu-item danger" bindtap="logout">
+        <text class="menu-icon">🚪</text>
+        <text class="menu-text">退出登录</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- 未登录 -->
+  <block wx:else>
+    <!-- 登录/注册界面 -->
+    <view class="auth-card">
+      <view class="auth-title">{{loginMode === 'login' ? '欢迎回来' : '创建账号'}}</view>
+      <view class="auth-subtitle">{{loginMode === 'login' ? '登录继续你的学习之旅' : '注册开始你的情绪认知之旅'}}</view>
+
+      <view class="input-group">
+        <view class="input-label">用户名</view>
+        <input
+          class="auth-input"
+          placeholder="请输入用户名"
+          value="{{username}}"
+          bindinput="inputUsername"
+        />
+      </view>
+
+      <view class="input-group" wx:if="{{loginMode === 'register'}}">
+        <view class="input-label">昵称（选填）</view>
+        <input
+          class="auth-input"
+          placeholder="请输入昵称"
+          value="{{nickname}}"
+          bindinput="inputNickname"
+        />
+      </view>
+
+      <view class="input-group">
+        <view class="input-label">密码</view>
+        <input
+          class="auth-input"
+          placeholder="请输入密码"
+          password="{{true}}"
+          value="{{password}}"
+          bindinput="inputPassword"
+        />
+      </view>
+
+      <view
+        class="auth-btn {{submitting ? 'disabled' : ''}}"
+        bindtap="submitAuth"
+      >
+        {{submitting ? '请稍候...' : (loginMode === 'login' ? '登录' : '注册')}}
+      </view>
+
+      <view class="auth-switch" bindtap="switchMode">
+        {{loginMode === 'login' ? '没有账号？去注册' : '已有账号？去登录'}}
+      </view>
+    </view>
+
+    <!-- 游客模式 -->
+    <view class="guest-tip">
+      <text class="guest-text">不登录也可以浏览课程和记录情绪</text>
+    </view>
+  </block>
+
+</view>

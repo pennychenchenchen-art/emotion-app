@@ -1,0 +1,59 @@
+<!-- pages/index/index.wxml - 课程列表首页 -->
+<view class="container">
+  <!-- 顶部 Banner -->
+  <view class="banner">
+    <view class="banner-title">情绪认知课堂</view>
+    <view class="banner-subtitle">用科学的方式理解和管理你的情绪</view>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-wrap" wx:if="{{loading}}">
+    <view class="loading-text">正在加载课程...</view>
+  </view>
+
+  <!-- 加载失败 -->
+  <view class="error-wrap" wx:elif="{{errorMsg}}">
+    <view class="error-icon">⚠️</view>
+    <view class="error-text">{{errorMsg}}</view>
+    <view class="retry-btn" bindtap="loadCourses">重试</view>
+  </view>
+
+  <!-- 课程列表 -->
+  <view class="course-list" wx:else>
+    <view
+      class="course-card"
+      wx:for="{{courses}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="goToCourse"
+    >
+      <!-- 课程头部 -->
+      <view class="course-header" style="background: {{item.color}};">
+        <view class="course-cover">{{item.cover}}</view>
+        <view class="course-badge">{{item.level}}</view>
+      </view>
+
+      <!-- 课程信息 -->
+      <view class="course-body">
+        <view class="course-title">{{item.title}}</view>
+        <view class="course-subtitle">{{item.subtitle}}</view>
+
+        <view class="course-tags">
+          <view class="course-tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">
+            {{tag}}
+          </view>
+        </view>
+
+        <view class="course-meta">
+          <text class="meta-item">📚 {{item.chapters.length}} 节</text>
+          <text class="meta-item">⏱️ {{item.duration}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部说明 -->
+  <view class="footer-note" wx:if="{{!loading && !errorMsg}}">
+    更多课程持续更新中
+  </view>
+</view>

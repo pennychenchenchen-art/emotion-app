@@ -1,0 +1,11 @@
+{
+  "projectname": "emotion-cognition",
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "urlCheck": false
+  },
+  "miniprogramRoot": "miniprogram/"
+}

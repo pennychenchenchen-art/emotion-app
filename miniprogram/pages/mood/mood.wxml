@@ -1,0 +1,123 @@
+<!-- pages/mood/mood.wxml -->
+<view class="container">
+
+  <!-- 情绪概览 -->
+  <view class="stats-card" wx:if="{{stats}}">
+    <view class="stats-row">
+      <view class="stat-item">
+        <view class="stat-num">{{stats.total}}</view>
+        <view class="stat-label">总记录</view>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <view class="stat-num">{{stats.recentCount}}</view>
+        <view class="stat-label">近7天</view>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <view class="stat-num">{{stats.recentRecords.length || 0}}</view>
+        <view class="stat-label">今日</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 情绪选择 -->
+  <view class="section">
+    <view class="section-title">你现在感受如何？</view>
+    <view class="emotion-grid">
+      <view
+        class="emotion-item {{selectedEmotion === item.value ? 'selected' : ''}}"
+        wx:for="{{emotions}}"
+        wx:key="value"
+        data-value="{{item.value}}"
+        data-emoji="{{item.emoji}}"
+        data-color="{{item.color}}"
+        bindtap="selectEmotion"
+        style="border-color: {{selectedEmotion === item.value ? item.color : 'transparent'}};"
+      >
+        <view class="emotion-emoji">{{item.emoji}}</view>
+        <view class="emotion-label">{{item.value}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 强度滑块 -->
+  <view class="section" wx:if="{{selectedEmotion}}">
+    <view class="section-title">情绪强度</view>
+    <view class="intensity-row">
+      <text class="intensity-label">轻微</text>
+      <slider
+        class="intensity-slider"
+        min="1"
+        max="10"
+        value="{{intensity}}"
+        bindchange="changeIntensity"
+        activeColor="{{selectedColor}}"
+        block-size="24"
+      />
+      <text class="intensity-label">强烈</text>
+    </view>
+    <view class="intensity-value">当前强度：{{intensity}} / 10</view>
+  </view>
+
+  <!-- 触发因素 -->
+  <view class="section" wx:if="{{selectedEmotion}}">
+    <view class="section-title">是什么触发了这个情绪？</view>
+    <input
+      class="text-input"
+      placeholder="例如：工作压力、人际冲突、睡眠不足..."
+      value="{{trigger}}"
+      bindinput="inputTrigger"
+    />
+  </view>
+
+  <!-- 备注 -->
+  <view class="section" wx:if="{{selectedEmotion}}">
+    <view class="section-title">想说点什么？</view>
+    <textarea
+      class="text-area"
+      placeholder="记录你的想法和感受..."
+      value="{{note}}"
+      bindinput="inputNote"
+      maxlength="500"
+      auto-height
+    />
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-area" wx:if="{{selectedEmotion}}">
+    <view
+      class="submit-btn {{submitting ? 'disabled' : ''}}"
+      bindtap="submitMood"
+    >
+      {{submitting ? '记录中...' : '记录情绪'}}
+    </view>
+  </view>
+
+  <!-- 历史记录 -->
+  <view class="section">
+    <view class="history-header" bindtap="toggleHistory">
+      <text class="section-title">历史记录</text>
+      <text class="toggle-text">{{showHistory ? '收起 ▲' : '展开 ▼'}}</text>
+    </view>
+
+    <view class="history-list" wx:if="{{showHistory}}">
+      <view class="history-empty" wx:if="{{records.length === 0}}">
+        还没有记录，先记录一次情绪吧
+      </view>
+
+      <view class="history-item" wx:for="{{records}}" wx:key="id">
+        <view class="history-emotion">{{item.emotion}}</view>
+        <view class="history-info">
+          <view class="history-meta">
+            <text>强度 {{item.intensity}}/10</text>
+            <text class="history-time">{{item.createdAt}}</text>
+          </view>
+          <view class="history-note" wx:if="{{item.note}}">{{item.note}}</view>
+          <view class="history-trigger" wx:if="{{item.trigger}}">触发：{{item.trigger}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+</view>

@@ -1,0 +1,85 @@
+<!-- pages/course-detail/course-detail.wxml -->
+<view class="container" wx:if="{{course}}">
+  <!-- 课程头部 -->
+  <view class="course-hero" style="background: linear-gradient(135deg, {{course.color}} 0%, {{course.color}}CC 100%);">
+    <view class="hero-cover">{{course.cover}}</view>
+    <view class="hero-title">{{course.title}}</view>
+    <view class="hero-subtitle">{{course.subtitle}}</view>
+    <view class="hero-meta">
+      <text>{{course.level}}</text>
+      <text class="dot">·</text>
+      <text>{{course.duration}}</text>
+      <text class="dot">·</text>
+      <text>{{course.chapters.length}} 节</text>
+    </view>
+  </view>
+
+  <!-- 课程简介 -->
+  <view class="section">
+    <view class="section-title">课程简介</view>
+    <view class="section-content">{{course.description}}</view>
+  </view>
+
+  <!-- 章节导航 -->
+  <view class="chapter-nav">
+    <view
+      class="chapter-tab {{currentChapter === index ? 'active' : ''}}"
+      wx:for="{{course.chapters}}"
+      wx:key="id"
+      data-index="{{index}}"
+      bindtap="switchChapter"
+    >
+      第{{index + 1}}节
+    </view>
+  </view>
+
+  <!-- 章节内容 -->
+  <view class="chapter-content" wx:for="{{course.chapters}}" wx:key="id" wx:for-index="idx">
+    <block wx:if="{{idx === currentChapter}}">
+      <view class="chapter-title">{{item.title}}</view>
+      <view class="chapter-text">
+        <text>{{item.content}}</text>
+      </view>
+
+      <!-- 练习题 -->
+      <view class="exercise-block" wx:if="{{item.exercise}}">
+        <view class="exercise-header" bindtap="toggleExercise">
+          <text class="exercise-title">🧩 课后练习</text>
+          <text class="exercise-toggle">{{showExercise ? '收起' : '展开'}}</text>
+        </view>
+        <view class="exercise-content" wx:if="{{showExercise}}">
+          {{item.exercise}}
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 翻页按钮 -->
+  <view class="page-nav">
+    <view
+      class="nav-btn {{currentChapter === 0 ? 'disabled' : ''}}"
+      bindtap="prevChapter"
+    >
+      上一节
+    </view>
+    <view class="nav-progress">
+      {{currentChapter + 1}} / {{course.chapters.length}}
+    </view>
+    <view
+      class="nav-btn primary {{currentChapter === course.chapters.length - 1 ? 'disabled' : ''}}"
+      bindtap="nextChapter"
+    >
+      下一节
+    </view>
+  </view>
+</view>
+
+<!-- 加载中 -->
+<view class="loading-wrap" wx:elif="{{loading}}">
+  <view class="loading-text">正在加载课程...</view>
+</view>
+
+<!-- 错误 -->
+<view class="error-wrap" wx:else>
+  <view class="error-text">{{errorMsg}}</view>
+</view>
