@@ -1,0 +1,132 @@
+<view class="container">
+  <!-- 周切换 -->
+  <view class="week-header">
+    <view class="week-nav" bindtap="prevWeek">
+      <text class="nav-arrow">‹</text>
+    </view>
+    <view class="week-info">
+      <text class="week-title">{{summary.weekStart || '--'}} 至 {{summary.weekEnd || '--'}}</text>
+      <text class="week-subtitle" wx:if="{{hasData}}">{{summary.recordCount}} 条记录</text>
+    </view>
+    <view class="week-nav" bindtap="nextWeek">
+      <text class="nav-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 无数据 -->
+  <view class="empty-state" wx:if="{{!loading && !hasData}}">
+    <text class="empty-title">这一周还没有记录</text>
+    <text class="empty-desc">坚持记录情绪，每周都会生成一份专属总结</text>
+  </view>
+
+  <!-- 有数据 -->
+  <block wx:if="{{!loading && hasData}}">
+    <!-- 统计卡片 -->
+    <view class="stats-grid">
+      <view class="stat-card">
+        <text class="stat-label">平均能量</text>
+        <text class="stat-value" style="color: {{summary.avgScore > 0 ? '#FF1493' : summary.avgScore < 0 ? '#CC0000' : '#999'}}">{{summary.avgScore}}</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-label">最高能量</text>
+        <text class="stat-value" style="color: #FF1493">{{summary.highest.score}}</text>
+        <text class="stat-emotion">{{summary.highest.emotion}}</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-label">最低能量</text>
+        <text class="stat-value" style="color: #CC0000">{{summary.lowest.score}}</text>
+        <text class="stat-emotion">{{summary.lowest.emotion}}</text>
+      </view>
+    </view>
+
+    <view class="stats-bar">
+      <view class="bar-item positive">
+        <text class="bar-dot" style="background:#FF1493"></text>
+        <text class="bar-text">{{summary.positiveCount}} 天正面</text>
+      </view>
+      <view class="bar-item neutral">
+        <text class="bar-dot" style="background:#999"></text>
+        <text class="bar-text">{{summary.neutralCount}} 天中性</text>
+      </view>
+      <view class="bar-item negative">
+        <text class="bar-dot" style="background:#CC0000"></text>
+        <text class="bar-text">{{summary.negativeCount}} 天负面</text>
+      </view>
+    </view>
+
+    <!-- 波线图 -->
+    <view class="chart-section">
+      <view class="section-title">本周情绪能量波线</view>
+      <canvas type="2d" id="waveCanvas" class="wave-canvas" style="width: 100%; height: 480rpx;"></canvas>
+    </view>
+
+    <!-- 文字总结 -->
+    <view class="summary-section" wx:if="{{summary.summary}}">
+      <view class="section-title">本周觉察</view>
+      <view class="summary-card">
+        <view class="summary-item">
+          <text class="summary-dot">●</text>
+          <text class="summary-text">{{summary.summary.tone}}</text>
+        </view>
+        <view class="summary-item">
+          <text class="summary-dot">●</text>
+          <text class="summary-text">{{summary.summary.pattern}}</text>
+        </view>
+        <view class="summary-item" wx:if="{{summary.summary.triggerInsight}}">
+          <text class="summary-dot">●</text>
+          <text class="summary-text">{{summary.summary.triggerInsight}}</text>
+        </view>
+        <view class="summary-item">
+          <text class="summary-dot">●</text>
+          <text class="summary-text">{{summary.summary.reflection}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 高频事件 -->
+    <view class="section" wx:if="{{summary.topTriggers.length > 0}}">
+      <view class="section-title">反复出现的事件</view>
+      <view class="trigger-list">
+        <view class="trigger-card" wx:for="{{summary.topTriggers}}" wx:key="key">
+          <view class="trigger-main">
+            <text class="trigger-text">{{item.key}}</text>
+            <text class="trigger-count">{{item.count}} 次</text>
+          </view>
+          <view class="trigger-records">
+            <view class="record-dot" wx:for="{{item.relatedRecords}}" wx:for-item="rec" wx:key="id" style="background: {{rec.score > 0 ? '#FF1493' : rec.score < 0 ? '#CC0000' : '#999'}}">
+              {{rec.score}}
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 信念/价值观/经历 -->
+    <view class="section" wx:if="{{summary.beliefs.length + summary.values.length + summary.pastExperiences.length > 0}}">
+      <view class="section-title">你写下的深层线索</view>
+      <view class="insight-card" wx:if="{{summary.beliefs.length > 0}}">
+        <text class="insight-label">信念</text>
+        <view class="insight-list">
+          <text class="insight-item" wx:for="{{summary.beliefs}}" wx:key="*this">• {{item}}</text>
+        </view>
+      </view>
+      <view class="insight-card" wx:if="{{summary.values.length > 0}}">
+        <text class="insight-label">价值观</text>
+        <view class="insight-list">
+          <text class="insight-item" wx:for="{{summary.values}}" wx:key="*this">• {{item}}</text>
+        </view>
+      </view>
+      <view class="insight-card" wx:if="{{summary.pastExperiences.length > 0}}">
+        <text class="insight-label">过往经历</text>
+        <view class="insight-list">
+          <text class="insight-item" wx:for="{{summary.pastExperiences}}" wx:key="*this">• {{item}}</text>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

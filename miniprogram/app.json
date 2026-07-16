@@ -3,6 +3,7 @@
     "pages/record/record",
     "pages/record-detail/record-detail",
     "pages/insights/insights",
+    "pages/weekly-summary/weekly-summary",
     "pages/report/report",
     "pages/learn/learn",
     "pages/course-detail/course-detail",

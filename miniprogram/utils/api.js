@@ -51,6 +51,9 @@ module.exports = {
   getReport(day) {
     return request(`/analysis/report/${day}?userId=${app.globalData.userId}`);
   },
+  getWeeklySummary(weekOffset = 0) {
+    return request(`/analysis/weekly?userId=${app.globalData.userId}&weekOffset=${weekOffset}`);
+  },
 
   // 21天周期
   getCycleStatus() {

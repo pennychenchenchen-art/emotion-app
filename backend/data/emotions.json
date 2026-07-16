@@ -1,59 +1,35 @@
 {
-  "families": [
-    {
-      "name": "恐惧",
-      "color": "#6C5CE7",
-      "icon": "😰",
-      "emotions": ["不安", "担忧", "焦虑", "紧张", "害怕", "恐惧", "惊恐", "恐慌"]
-    },
-    {
-      "name": "愤怒",
-      "color": "#E17055",
-      "icon": "😤",
-      "emotions": ["烦躁", "恼怒", "不满", "委屈", "愤慨", "愤怒", "暴怒", "狂怒"]
-    },
-    {
-      "name": "悲伤",
-      "color": "#0984E3",
-      "icon": "😢",
-      "emotions": ["失落", "沮丧", "难过", "低落", "悲伤", "哀痛", "绝望", "空洞"]
-    },
-    {
-      "name": "喜悦",
-      "color": "#00B894",
-      "icon": "😊",
-      "emotions": ["平静", "满足", "开心", "愉快", "高兴", "兴奋", "狂喜", "陶醉"]
-    },
-    {
-      "name": "厌恶",
-      "color": "#A29BFE",
-      "icon": "🙄",
-      "emotions": ["反感", "厌烦", "排斥", "鄙视", "厌恶", "憎恶", "嫌弃", "恶心"]
-    },
-    {
-      "name": "羞耻",
-      "color": "#FDCB6E",
-      "icon": "😳",
-      "emotions": ["尴尬", "不好意思", "羞愧", "愧疚", "自责", "羞耻", "无地自容"]
-    },
-    {
-      "name": "惊讶",
-      "color": "#00CEC9",
-      "icon": "😲",
-      "emotions": ["意外", "惊讶", "震惊", "困惑", "茫然", "不可思议"]
-    },
-    {
-      "name": "期待",
-      "color": "#55A3FF",
-      "icon": "🤩",
-      "emotions": ["好奇", "期待", "盼望", "渴望", "热切", "跃跃欲试"]
-    },
-    {
-      "name": "混合",
-      "color": "#A29BFE",
-      "icon": "🌀",
-      "emotions": ["苦乐参半", "敬畏", "怀旧", "骄傲", "嫉妒", "矛盾", "百感交集"]
-    }
+  "scale": {
+    "min": -12,
+    "max": 12,
+    "description": "从-12到+12的情绪能量量表：负值代表收缩/防御性情绪，正值代表扩张/创造性情绪，0为中性被动接纳。"
+  },
+  "levels": [
+    { "score": 12, "emotion": "极乐&宁静", "color": "#FF1493", "side": "positive", "description": "极致的喜悦与深度的平静合一" },
+    { "score": 11, "emotion": "欢快", "color": "#FF33CC", "side": "positive", "description": "轻盈的愉悦，想笑、想分享" },
+    { "score": 10, "emotion": "快乐&喜悦", "color": "#CC66FF", "side": "positive", "description": "明确的幸福感，生活很美好" },
+    { "score": 9, "emotion": "感恩", "color": "#9933CC", "side": "positive", "description": "对已有的一切心怀感激" },
+    { "score": 8, "emotion": "欣赏&肯定", "color": "#663399", "side": "positive", "description": "看见并认可人事物的美好" },
+    { "score": 7, "emotion": "激情", "color": "#9933FF", "side": "positive", "description": "强烈的驱动力与创造渴望" },
+    { "score": 6, "emotion": "热情", "color": "#3366CC", "side": "positive", "description": "积极投入，愿意主动付出" },
+    { "score": 5, "emotion": "兴奋", "color": "#6699CC", "side": "positive", "description": "对即将到来的事情充满期待" },
+    { "score": 4, "emotion": "正面期望", "color": "#99BBE6", "side": "positive", "description": "相信事情会往好的方向发展" },
+    { "score": 3, "emotion": "乐观", "color": "#559922", "side": "positive", "description": "对未来持有积极但稳重的看法" },
+    { "score": 2, "emotion": "充满希望", "color": "#77BB44", "side": "positive", "description": "黑暗里仍能看到光" },
+    { "score": 1, "emotion": "感兴趣", "color": "#BBE6BB", "side": "positive", "description": "好奇心被唤起，想要探索" },
+    { "score": 0, "emotion": "被动接纳", "color": "#DDDDDD", "side": "neutral", "description": "没有强烈的情绪，只是存在" },
+    { "score": -1, "emotion": "无趣", "color": "#CCCC66", "side": "negative", "description": "缺乏投入感，提不起兴趣" },
+    { "score": -2, "emotion": "怀疑", "color": "#BBBB33", "side": "negative", "description": "对人对事开始质疑" },
+    { "score": -3, "emotion": "悲观", "color": "#FFFF00", "side": "negative", "description": "预期事情不会变好" },
+    { "score": -4, "emotion": "沮丧", "color": "#FFEE66", "side": "negative", "description": "努力没有结果，情绪低落" },
+    { "score": -5, "emotion": "泄气", "color": "#FFCC33", "side": "negative", "description": "失去了动力，感到疲惫" },
+    { "score": -6, "emotion": "失望", "color": "#CC9900", "side": "negative", "description": "期待落空，对现实不满" },
+    { "score": -7, "emotion": "愤怒", "color": "#DD9900", "side": "negative", "description": "边界被侵犯，需要保护自我" },
+    { "score": -8, "emotion": "仇恨&内疚", "color": "#FF6600", "side": "negative", "description": "深刻的怨恨或自我责备" },
+    { "score": -9, "emotion": "复仇", "color": "#CC4400", "side": "negative", "description": "想要让对方也尝到同样的痛苦" },
+    { "score": -10, "emotion": "悲痛", "color": "#BB2200", "side": "negative", "description": "深度的丧失与心碎感" },
+    { "score": -11, "emotion": "绝望", "color": "#FF0000", "side": "negative", "description": "看不到出路，感到无力" },
+    { "score": -12, "emotion": "恐惧&压抑", "color": "#CC0000", "side": "negative", "description": "最底层的收缩，害怕且无法表达" }
   ],
   "bodySensations": [
     "胸口紧", "心慌", "心跳加速", "呼吸急促", "手心出汗",

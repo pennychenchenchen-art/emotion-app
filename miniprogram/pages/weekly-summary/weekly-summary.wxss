@@ -1,0 +1,267 @@
+.container {
+  padding: 20rpx 24rpx;
+  background: #F5F6FA;
+  min-height: 100vh;
+}
+
+/* 周切换 */
+.week-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 0;
+  margin-bottom: 20rpx;
+}
+
+.week-nav {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+  border-radius: 50%;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.05);
+}
+
+.nav-arrow {
+  font-size: 36rpx;
+  color: #666;
+  font-weight: 300;
+}
+
+.week-info {
+  text-align: center;
+}
+
+.week-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #2D3436;
+}
+
+.week-subtitle {
+  display: block;
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 4rpx;
+}
+
+/* 状态 */
+.loading-state, .empty-state {
+  text-align: center;
+  padding: 80rpx 40rpx;
+  color: #999;
+}
+
+.empty-title {
+  display: block;
+  font-size: 32rpx;
+  color: #666;
+  margin-bottom: 12rpx;
+}
+
+.empty-desc {
+  display: block;
+  font-size: 26rpx;
+  color: #999;
+}
+
+/* 统计网格 */
+.stats-grid {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.stat-card {
+  flex: 1;
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 28rpx 16rpx;
+  text-align: center;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+}
+
+.stat-label {
+  display: block;
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 12rpx;
+}
+
+.stat-value {
+  display: block;
+  font-size: 48rpx;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.stat-emotion {
+  display: block;
+  font-size: 22rpx;
+  color: #666;
+  margin-top: 4rpx;
+}
+
+/* 统计条 */
+.stats-bar {
+  display: flex;
+  justify-content: space-around;
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.bar-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.bar-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+}
+
+.bar-text {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 图表区 */
+.chart-section, .summary-section, .section {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 32rpx;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #2D3436;
+  margin-bottom: 24rpx;
+}
+
+.wave-canvas {
+  width: 100%;
+  height: 480rpx;
+  background: #FAFAFA;
+  border-radius: 16rpx;
+}
+
+/* 文字总结 */
+.summary-card {
+  background: #F8F9FA;
+  border-radius: 16rpx;
+  padding: 24rpx;
+}
+
+.summary-item {
+  display: flex;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+  line-height: 1.5;
+}
+
+.summary-item:last-child {
+  margin-bottom: 0;
+}
+
+.summary-dot {
+  color: #6C5CE7;
+  font-size: 20rpx;
+  line-height: 1.6;
+}
+
+.summary-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: #555;
+}
+
+/* 事件列表 */
+.trigger-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.trigger-card {
+  background: #F8F9FA;
+  border-radius: 16rpx;
+  padding: 24rpx;
+}
+
+.trigger-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.trigger-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: #2D3436;
+  font-weight: 500;
+}
+
+.trigger-count {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.trigger-records {
+  display: flex;
+  gap: 10rpx;
+  flex-wrap: wrap;
+}
+
+.record-dot {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFF;
+  font-size: 20rpx;
+  font-weight: 600;
+}
+
+/* 洞察卡片 */
+.insight-card {
+  background: #F8F9FA;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+}
+
+.insight-card:last-child {
+  margin-bottom: 0;
+}
+
+.insight-label {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #6C5CE7;
+  margin-bottom: 12rpx;
+}
+
+.insight-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.insight-item {
+  font-size: 28rpx;
+  color: #555;
+  line-height: 1.5;
+}

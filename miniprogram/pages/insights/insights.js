@@ -38,6 +38,10 @@ Page({
     wx.switchTab({ url: '/pages/record/record' });
   },
 
+  goWeeklySummary() {
+    wx.navigateTo({ url: '/pages/weekly-summary/weekly-summary?weekOffset=0' });
+  },
+
   async viewReport(e) {
     const day = e.currentTarget.dataset.day;
     const unlocked = e.currentTarget.dataset.unlocked;

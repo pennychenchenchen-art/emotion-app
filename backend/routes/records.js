@@ -1,42 +1,49 @@
 const express = require('express');
 const router = express.Router();
-const { read, write, getEmotionFamily } = require('../utils/dataStore');
+const { read, write, getEmotionByScore } = require('../utils/dataStore');
 
 // 创建情绪记录
 router.post('/', (req, res) => {
   const {
     userId = 'default',
-    emotion,
-    intensity = 5,
+    score = 0,
     trigger = '',
+    eventImage = '',
     bodySensations = [],
     activity = '',
     socialSetting = '',
     location = '',
-    thought = ''
+    thought = '',
+    belief = '',
+    value = '',
+    pastExperience = ''
   } = req.body;
 
-  if (!emotion) {
-    return res.status(400).json({ success: false, message: '请选择情绪' });
+  const scoreNum = parseInt(score, 10);
+  if (isNaN(scoreNum) || scoreNum < -12 || scoreNum > 12) {
+    return res.status(400).json({ success: false, message: '情绪分数需要在 -12 到 +12 之间' });
   }
 
-  const famInfo = getEmotionFamily(emotion);
+  const emoInfo = getEmotionByScore(scoreNum);
   const records = read('records');
 
   const newRecord = {
     id: Date.now().toString(),
     userId,
-    emotion,
-    emotionFamily: famInfo.family,
-    familyColor: famInfo.color,
-    familyIcon: famInfo.icon,
-    intensity,
+    score: scoreNum,
+    emotion: emoInfo.emotion,
+    side: emoInfo.side,
+    color: emoInfo.color,
     trigger,
+    eventImage,
     bodySensations,
     activity,
     socialSetting,
     location,
     thought,
+    belief,
+    value,
+    pastExperience,
     timestamp: new Date().toISOString()
   };
 

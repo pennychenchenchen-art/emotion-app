@@ -22,6 +22,32 @@
   margin-top: 8rpx;
 }
 
+.weekly-card {
+  background: linear-gradient(135deg, #6C5CE7 0%, #8E7CF8 100%);
+  color: #FFF;
+}
+
+.weekly-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.weekly-card .card-title {
+  color: #FFF;
+  margin-bottom: 8rpx;
+}
+
+.weekly-desc {
+  font-size: 24rpx;
+  color: rgba(255,255,255,0.8);
+}
+
+.weekly-arrow {
+  font-size: 48rpx;
+  color: rgba(255,255,255,0.9);
+}
+
 /* 高频情绪柱状图 */
 .emotion-bars {
   margin-top: 16rpx;

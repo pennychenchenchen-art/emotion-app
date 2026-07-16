@@ -48,15 +48,15 @@
   <view class="today-list" wx:if="{{todayRecords.length > 0}}">
     <view class="record-item" wx:for="{{todayRecords}}" wx:key="id">
       <view class="record-item-left">
-        <text class="record-emoji">{{item.familyIcon || '🌀'}}</text>
+        <text class="record-emoji">{{item.side === 'positive' ? '🌱' : item.side === 'negative' ? '🌊' : '⚪'}}</text>
       </view>
       <view class="record-item-center">
-        <text class="record-emotion">{{item.emotion}}</text>
+        <text class="record-emotion">{{item.emotion}} <text style="color: {{item.color}}; font-weight: 600;">{{item.score}}</text></text>
         <text class="record-trigger" wx:if="{{item.trigger}}">{{item.trigger}}</text>
       </view>
       <view class="record-item-right">
-        <view class="intensity-badge" style="background: {{item.familyColor || '#6C5CE7'}}">
-          <text>{{item.intensity}}</text>
+        <view class="intensity-badge" style="background: {{item.color || '#6C5CE7'}}">
+          <text>{{item.score}}</text>
         </view>
         <text class="record-time">{{item.timestamp}}</text>
       </view>

@@ -45,15 +45,31 @@ function readJSON(filePath) {
   }
 }
 
-function getEmotionFamily(emotionName) {
-  const emotionData = readJSON(FILES.emotions);
-  if (!emotionData) return { family: '未知', color: '#999', icon: '❓' };
-  for (const fam of emotionData.families) {
-    if (fam.emotions.includes(emotionName)) {
-      return { family: fam.name, color: fam.color, icon: fam.icon };
-    }
-  }
-  return { family: '未知', color: '#999', icon: '❓' };
+function getEmotionData() {
+  const data = readJSON(FILES.emotions) || {};
+  return data.levels || [];
 }
 
-module.exports = { read, write, readJSON, getEmotionFamily, FILES, ensureFiles };
+function getEmotionByScore(score) {
+  const levels = getEmotionData();
+  const parsed = parseInt(score, 10);
+  const found = levels.find(l => l.score === parsed);
+  return found || { score: parsed, emotion: '未知', color: '#999', side: 'neutral', description: '' };
+}
+
+function getEmotionByName(emotionName) {
+  const levels = getEmotionData();
+  const found = levels.find(l => l.emotion === emotionName);
+  return found || { score: 0, emotion: emotionName || '未知', color: '#999', side: 'neutral', description: '' };
+}
+
+function getEmotionFamily(emotionName) {
+  const emo = getEmotionByName(emotionName);
+  return {
+    family: emo.emotion,
+    color: emo.color,
+    icon: emo.side === 'positive' ? '🌱' : emo.side === 'negative' ? '🌊' : '⚪'
+  };
+}
+
+module.exports = { read, write, readJSON, getEmotionByScore, getEmotionByName, getEmotionFamily, FILES, ensureFiles };

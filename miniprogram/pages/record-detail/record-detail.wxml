@@ -1,70 +1,62 @@
 <view class="container">
-  <!-- Step 1: 情绪家族 -->
-  <view class="form-section">
-    <view class="form-label">1. 你现在感受到哪种情绪？</view>
-    <view class="family-grid">
-      <view
-        class="family-card {{familyIndex === idx ? 'selected' : ''}}"
-        wx:for="{{families}}"
-        wx:key="name"
-        wx:for-index="idx"
-        data-idx="{{idx}}"
-        bindtap="selectFamily"
-        style="border-color: {{familyIndex === idx ? item.color : 'transparent'}}"
-      >
-        <text class="family-icon">{{item.icon}}</text>
-        <text class="family-name">{{item.name}}</text>
-      </view>
+  <!-- Step 1: 情绪能量分数 -->
+  <view class="form-section" style="border-left: 8rpx solid {{emotionColor}};">
+    <view class="form-label">1. 你此刻的情绪能量是多少？</view>
+    <view class="score-display" style="color: {{emotionColor}};">
+      <text class="score-number">{{score}}</text>
+      <text class="score-emotion">{{emotionName}}</text>
     </view>
-  </view>
-
-  <!-- Step 2: 具体情绪 -->
-  <view class="form-section" wx:if="{{selectedFamily}}">
-    <view class="form-label">2. 更精准地描述它</view>
-    <view class="emotion-chips">
-      <view
-        class="emotion-chip {{selectedEmotion === item ? 'selected' : ''}}"
-        wx:for="{{selectedFamily.emotions}}"
-        wx:key="*this"
-        data-emotion="{{item}}"
-        bindtap="selectEmotion"
-        style="{{selectedEmotion === item ? 'background:' + selectedFamily.color + ';color:#FFF' : ''}}"
-      >{{item}}</view>
-    </view>
-  </view>
-
-  <!-- Step 3: 强度 -->
-  <view class="form-section" wx:if="{{selectedEmotion}}">
-    <view class="form-label">3. 强度 <text class="intensity-value">{{intensity}}/10</text></view>
     <slider
-      min="1"
-      max="10"
-      value="{{intensity}}"
-      bindchange="onIntensityChange"
-      activeColor="{{selectedFamily.color}}"
-      block-size="28"
+      min="-12"
+      max="12"
+      step="1"
+      value="{{score}}"
+      bindchange="onScoreChange"
+      activeColor="{{emotionColor}}"
+      backgroundColor="#E8E8E8"
+      block-size="32"
+      block-color="{{emotionColor}}"
     />
-    <view class="intensity-labels">
-      <text>微弱</text>
-      <text>强烈</text>
+    <view class="score-labels">
+      <text>恐惧&压抑</text>
+      <text>被动接纳</text>
+      <text>极乐&宁静</text>
+    </view>
+    <view class="score-hint">
+      <text>拖动滑块，选择最符合你当下状态的情绪能量值。每个分数都对应一个情绪名词。</text>
     </view>
   </view>
 
-  <!-- Step 4: 触发事件 -->
-  <view class="form-section" wx:if="{{selectedEmotion}}">
-    <view class="form-label">4. 什么事触发了这个情绪？</view>
+  <!-- Step 2: 触发事件 -->
+  <view class="form-section">
+    <view class="form-label">2. 什么事触发了这个情绪？</view>
     <textarea
       class="form-textarea"
       placeholder="描述发生了什么..."
       value="{{trigger}}"
       bindinput="onTriggerInput"
-      maxlength="200"
+      maxlength="300"
     />
   </view>
 
-  <!-- Step 5: 身体感受 -->
-  <view class="form-section" wx:if="{{selectedEmotion}}">
-    <view class="form-label">5. 身体有什么感觉？<text class="form-optional">（可多选）</text></view>
+  <!-- Step 3: 事件图片 -->
+  <view class="form-section">
+    <view class="form-label">3. 用图片记录这个事件<text class="form-optional">（可选）</text></view>
+    <view class="image-section">
+      <view class="image-upload" bindtap="chooseImage" wx:if="{{!eventImage}}">
+        <text class="upload-icon">+</text>
+        <text class="upload-text">拍照或从相册选择</text>
+      </view>
+      <view class="image-preview" wx:if="{{eventImage}}">
+        <image class="preview-img" src="{{eventImage}}" mode="aspectFill" />
+        <view class="remove-btn" bindtap="removeImage">×</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Step 4: 身体感受 -->
+  <view class="form-section">
+    <view class="form-label">4. 身体有什么感觉？<text class="form-optional">（可多选）</text></view>
     <view class="sensation-chips">
       <view
         class="sensation-chip {{selectedBodySensations.indexOf(item) > -1 ? 'selected' : ''}}"
@@ -72,13 +64,14 @@
         wx:key="*this"
         data-sensation="{{item}}"
         bindtap="toggleBodySensation"
+        style="{{selectedBodySensations.indexOf(item) > -1 ? 'background:' + emotionColor + ';color:#FFF' : ''}}"
       >{{item}}</view>
     </view>
   </view>
 
-  <!-- Step 6: 情境 -->
-  <view class="form-section" wx:if="{{selectedEmotion}}">
-    <view class="form-label">6. 此刻的情境</view>
+  <!-- Step 5: 情境 -->
+  <view class="form-section">
+    <view class="form-label">5. 此刻的情境</view>
     <view class="context-row">
       <picker mode="selector" range="{{activities}}" bindchange="onActivityChange">
         <view class="picker-item {{selectedActivity ? '' : 'empty'}}">
@@ -96,9 +89,9 @@
     <input class="form-input" placeholder="你在哪里？（可选）" value="{{location}}" bindinput="onLocationInput" />
   </view>
 
-  <!-- Step 7: 想法 -->
-  <view class="form-section" wx:if="{{selectedEmotion}}">
-    <view class="form-label">7. 当时在想什么？<text class="form-optional">（可选）</text></view>
+  <!-- Step 6: 想法 -->
+  <view class="form-section">
+    <view class="form-label">6. 当时在想什么？<text class="form-optional">（可选）</text></view>
     <textarea
       class="form-textarea"
       placeholder="记录你脑海中的想法..."
@@ -108,8 +101,43 @@
     />
   </view>
 
+  <!-- Step 7: 信念挖掘 -->
+  <view class="form-section">
+    <view class="form-label">7. 这个事件背后的信念、价值观与经历</view>
+    <view class="belief-card">
+      <text class="belief-label">信念</text>
+      <textarea
+        class="belief-textarea"
+        placeholder="这件事让我相信...（比如：我必须做到完美，否则就会被否定）"
+        value="{{belief}}"
+        bindinput="onBeliefInput"
+        maxlength="300"
+      />
+    </view>
+    <view class="belief-card">
+      <text class="belief-label">价值观</text>
+      <textarea
+        class="belief-textarea"
+        placeholder="这件事触碰了我看重的...（比如：被尊重、自由、安全感）"
+        value="{{value}}"
+        bindinput="onValueInput"
+        maxlength="300"
+      />
+    </view>
+    <view class="belief-card">
+      <text class="belief-label">过往经历</text>
+      <textarea
+        class="belief-textarea"
+        placeholder="这个情绪让我联想到..."
+        value="{{pastExperience}}"
+        bindinput="onPastExperienceInput"
+        maxlength="300"
+      />
+    </view>
+  </view>
+
   <!-- 提交 -->
-  <button class="btn-primary submit-btn" bindtap="submit" loading="{{submitting}}" disabled="{{!selectedEmotion}}">
+  <button class="btn-primary submit-btn" bindtap="submit" loading="{{submitting}}">
     完成记录
   </button>
 </view>

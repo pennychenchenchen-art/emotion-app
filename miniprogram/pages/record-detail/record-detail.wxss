@@ -4,6 +4,7 @@
   border-radius: 20rpx;
   padding: 32rpx;
   margin-bottom: 20rpx;
+  border-left: 8rpx solid transparent;
 }
 
 .form-label {
@@ -19,57 +20,101 @@
   font-weight: 400;
 }
 
-/* 情绪家族网格 */
-.family-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16rpx;
-}
-
-.family-card {
-  width: calc(33.33% - 12rpx);
+/* 情绪分数 */
+.score-display {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 24rpx 12rpx;
-  border-radius: 16rpx;
-  background: #F8F9FA;
-  border: 4rpx solid transparent;
-  transition: all 0.2s;
+  margin-bottom: 20rpx;
 }
 
-.family-card.selected {
-  background: #FFF;
-  transform: scale(1.02);
+.score-number {
+  font-size: 80rpx;
+  font-weight: 700;
+  line-height: 1.2;
 }
 
-.family-icon {
-  font-size: 44rpx;
-  margin-bottom: 8rpx;
-}
-
-.family-name {
-  font-size: 24rpx;
-  color: #666;
-}
-
-/* 情绪标签 */
-.emotion-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12rpx;
-}
-
-.emotion-chip {
-  padding: 14rpx 28rpx;
-  border-radius: 32rpx;
-  background: #F0F0F5;
-  font-size: 26rpx;
-  color: #666;
-}
-
-.emotion-chip.selected {
+.score-emotion {
+  font-size: 36rpx;
   font-weight: 600;
+  margin-top: 8rpx;
+}
+
+.score-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 8rpx;
+}
+
+.score-hint {
+  margin-top: 16rpx;
+  padding: 16rpx;
+  background: #F8F9FA;
+  border-radius: 12rpx;
+}
+
+.score-hint text {
+  font-size: 24rpx;
+  color: #888;
+  line-height: 1.5;
+}
+
+/* 图片上传 */
+.image-section {
+  margin-top: 8rpx;
+}
+
+.image-upload {
+  width: 200rpx;
+  height: 200rpx;
+  border: 2rpx dashed #CCC;
+  border-radius: 16rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #FAFAFA;
+}
+
+.upload-icon {
+  font-size: 60rpx;
+  color: #999;
+  line-height: 1;
+}
+
+.upload-text {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 8rpx;
+}
+
+.image-preview {
+  position: relative;
+  width: 200rpx;
+  height: 200rpx;
+}
+
+.preview-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 16rpx;
+}
+
+.remove-btn {
+  position: absolute;
+  top: -12rpx;
+  right: -12rpx;
+  width: 40rpx;
+  height: 40rpx;
+  background: rgba(0,0,0,0.6);
+  color: #FFF;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
 }
 
 /* 强度 */
@@ -89,7 +134,7 @@
 /* 文本输入 */
 .form-textarea {
   width: 100%;
-  min-height: 120rpx;
+  min-height: 160rpx;
   padding: 20rpx;
   background: #F8F9FA;
   border-radius: 16rpx;
@@ -156,6 +201,32 @@
   display: block;
   font-size: 28rpx;
   color: #2D3436;
+}
+
+/* 信念卡片 */
+.belief-card {
+  background: #F8F9FA;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  margin-bottom: 16rpx;
+}
+
+.belief-label {
+  display: block;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 12rpx;
+}
+
+.belief-textarea {
+  width: 100%;
+  min-height: 120rpx;
+  padding: 16rpx;
+  background: #FFFFFF;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  box-sizing: border-box;
 }
 
 /* 提交按钮 */

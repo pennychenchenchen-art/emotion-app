@@ -27,9 +27,20 @@
           <text class="stat-label">近7天</text>
         </view>
         <view class="stat-item">
-          <text class="stat-value">{{overview.avgIntensity}}</text>
-          <text class="stat-label">平均强度</text>
+          <text class="stat-value">{{overview.avgScore}}</text>
+          <text class="stat-label">平均能量</text>
         </view>
+      </view>
+    </view>
+
+    <!-- 每周总结 -->
+    <view class="card weekly-card" bindtap="goWeeklySummary">
+      <view class="weekly-header">
+        <view>
+          <view class="card-title">每周总结</view>
+          <view class="weekly-desc">查看本周情绪能量波线与事件归纳</view>
+        </view>
+        <text class="weekly-arrow">›</text>
       </view>
     </view>
 
