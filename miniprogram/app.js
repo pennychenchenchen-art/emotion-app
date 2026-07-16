@@ -1,31 +1,30 @@
-// app.js - 小程序入口
 App({
-  // ★★★ 在这里填写你的 Railway 公网域名 ★★★
-  BASE_URL: 'https://emotion-app-production.up.railway.app',
-
-  // 全局数据
   globalData: {
     userInfo: null,
-    token: null
+    userId: 'default',
+    baseUrl: 'https://emotion-app-production.up.railway.app'
   },
 
   onLaunch() {
-    // 检查本地存储中是否有登录信息
-    const userInfo = wx.getStorageSync('userInfo');
-    if (userInfo) {
-      this.globalData.userInfo = userInfo;
+    // 从本地存储恢复用户信息
+    const stored = wx.getStorageSync('userInfo');
+    if (stored) {
+      this.globalData.userInfo = stored;
+      this.globalData.userId = stored.id;
     }
   },
 
   // 保存用户信息
-  saveUserInfo(userInfo) {
-    this.globalData.userInfo = userInfo;
-    wx.setStorageSync('userInfo', userInfo);
+  setUserInfo(info) {
+    this.globalData.userInfo = info;
+    this.globalData.userId = info.id;
+    wx.setStorageSync('userInfo', info);
   },
 
   // 清除用户信息
   clearUserInfo() {
     this.globalData.userInfo = null;
+    this.globalData.userId = 'default';
     wx.removeStorageSync('userInfo');
   }
 });

@@ -1,0 +1,113 @@
+<view class="container">
+  <!-- 加载中 -->
+  <view class="empty-state" wx:if="{{loading}}">
+    <view class="emoji">⏳</view>
+    <view>正在分析你的情绪数据...</view>
+  </view>
+
+  <!-- 无数据 -->
+  <view class="empty-state" wx:if="{{!loading && (!overview || overview.total === 0)}}">
+    <view class="emoji">📊</view>
+    <view>还没有足够的情绪数据</view>
+    <view class="text-muted" style="margin-top: 12rpx;">去记录几次情绪，这里会展示你的情绪模式</view>
+    <button class="btn-secondary" style="margin-top: 32rpx;" bindtap="goRecord">去记录</button>
+  </view>
+
+  <block wx:if="{{!loading && overview && overview.total > 0}}">
+    <!-- 总览 -->
+    <view class="card">
+      <view class="card-title">情绪总览</view>
+      <view class="stats-grid">
+        <view class="stat-item">
+          <text class="stat-value">{{overview.total}}</text>
+          <text class="stat-label">总记录</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value">{{overview.recentCount}}</text>
+          <text class="stat-label">近7天</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value">{{overview.avgIntensity}}</text>
+          <text class="stat-label">平均强度</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 高频情绪 -->
+    <view class="card" wx:if="{{overview.topEmotions && overview.topEmotions.length > 0}}">
+      <view class="card-title">高频情绪</view>
+      <view class="emotion-bars">
+        <view class="emotion-bar-item" wx:for="{{overview.topEmotions}}" wx:key="key">
+          <text class="bar-label">{{item.key}}</text>
+          <view class="bar-track">
+            <view class="bar-fill" style="width: {{(item.count / overview.topEmotions[0].count) * 100}}%"></view>
+          </view>
+          <text class="bar-count">{{item.count}}次</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 分阶段报告 -->
+    <view class="card" wx:if="{{cycle && cycle.hasCycle}}">
+      <view class="card-title">觉察报告</view>
+      <view class="report-list">
+        <view class="report-item {{item.unlocked ? 'unlocked' : 'locked'}}"
+              wx:for="{{cycle.milestones}}" wx:key="day"
+              data-day="{{item.day}}"
+              data-unlocked="{{item.unlocked}}"
+              bindtap="viewReport">
+          <view class="report-icon">{{item.unlocked ? '📖' : '🔒'}}</view>
+          <view class="report-info">
+            <text class="report-title">第{{item.day}}天 · {{item.label}}</text>
+            <text class="report-desc">{{item.unlocked ? '点击查看' : '未解锁'}}</text>
+          </view>
+          <text class="report-arrow" wx:if="{{item.unlocked}}">›</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 模式分析 -->
+    <view class="card" wx:if="{{patterns && patterns.patterns !== null}}">
+      <view class="card-title">模式发现</view>
+
+      <!-- 时间模式 -->
+      <view class="pattern-section" wx:if="{{patterns.timeSlotPatterns}}">
+        <text class="pattern-label">时间段分布</text>
+        <view class="slot-grid">
+          <view class="slot-item" wx:for="{{patterns.timeSlotPatterns}}" wx:for-item="slot" wx:key="*this" wx:for-index="slotName">
+            <text class="slot-name">{{slotName}}</text>
+            <text class="slot-count">{{slot}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 触发因素 -->
+      <view class="pattern-section" wx:if="{{patterns.topTriggers && patterns.topTriggers.length > 0}}">
+        <text class="pattern-label">常见触发因素</text>
+        <view class="trigger-list">
+          <view class="trigger-item" wx:for="{{patterns.topTriggers}}" wx:key="key">
+            <text class="trigger-text">{{item.key}}</text>
+            <text class="trigger-count">{{item.count}}次</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 身体感受 -->
+      <view class="pattern-section" wx:if="{{patterns.topBodySensations && patterns.topBodySensations.length > 0}}">
+        <text class="pattern-label">常见身体感受</text>
+        <view class="body-tags">
+          <view class="body-tag" wx:for="{{patterns.topBodySensations}}" wx:key="key">
+            {{item.key}} · {{item.count}}
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card" wx:if="{{patterns && patterns.patterns === null}}">
+      <view class="card-title">模式分析</view>
+      <view class="text-muted text-center" style="padding: 40rpx 0;">
+        {{patterns.message}}
+      </view>
+    </view>
+  </block>
+</view>

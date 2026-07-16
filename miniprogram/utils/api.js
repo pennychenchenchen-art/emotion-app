@@ -1,22 +1,18 @@
-// utils/api.js - API 请求封装
-
 const app = getApp();
+const BASE_URL = app.globalData.baseUrl;
 
-// 通用请求方法
-function request(url, method = 'GET', data = {}) {
+function request(path, method = 'GET', data = {}) {
   return new Promise((resolve, reject) => {
     wx.request({
-      url: app.BASE_URL + url,
-      method: method,
-      data: data,
-      header: {
-        'Content-Type': 'application/json'
-      },
+      url: `${BASE_URL}/api${path}`,
+      method,
+      data,
+      header: { 'Content-Type': 'application/json' },
       success(res) {
         if (res.statusCode >= 200 && res.statusCode < 300) {
           resolve(res.data);
         } else {
-          reject(res.data || { message: '请求失败' });
+          reject(res.data);
         }
       },
       fail(err) {
@@ -26,43 +22,80 @@ function request(url, method = 'GET', data = {}) {
   });
 }
 
-// API 接口
-const api = {
+module.exports = {
+  // 情绪记录
+  createRecord(data) {
+    data.userId = app.globalData.userId;
+    return request('/records', 'POST', data);
+  },
+  getRecords(startDate, endDate) {
+    let path = `/records?userId=${app.globalData.userId}`;
+    if (startDate) path += `&startDate=${startDate}`;
+    if (endDate) path += `&endDate=${endDate}`;
+    return request(path);
+  },
+  getTodayRecords() {
+    return request(`/records/today?userId=${app.globalData.userId}`);
+  },
+  deleteRecord(id) {
+    return request(`/records/${id}?userId=${app.globalData.userId}`, 'DELETE');
+  },
+
+  // 模式分析
+  getOverview() {
+    return request(`/analysis/overview?userId=${app.globalData.userId}`);
+  },
+  getPatterns() {
+    return request(`/analysis/patterns?userId=${app.globalData.userId}`);
+  },
+  getReport(day) {
+    return request(`/analysis/report/${day}?userId=${app.globalData.userId}`);
+  },
+
+  // 21天周期
+  getCycleStatus() {
+    return request(`/cycle/status?userId=${app.globalData.userId}`);
+  },
+  startCycle(paymentId) {
+    return request('/cycle/start', 'POST', {
+      userId: app.globalData.userId,
+      paymentId
+    });
+  },
+
+  // 支付
+  createPayment() {
+    return request('/payment/create', 'POST', {
+      userId: app.globalData.userId
+    });
+  },
+  devConfirmPayment(orderId) {
+    return request(`/payment/dev-confirm/${orderId}`, 'POST');
+  },
+
+  // 情绪词汇库
+  getEmotions() {
+    return request('/emotions');
+  },
+
   // 课程
   getCourses() {
-    return request('/api/courses');
+    return request('/courses');
   },
-
-  getCourseDetail(id) {
-    return request('/api/courses/' + id);
-  },
-
-  // 情绪记录
-  getMoodRecords(userId) {
-    return request('/api/mood?userId=' + (userId || 'default'));
-  },
-
-  recordMood(data) {
-    return request('/api/mood', 'POST', data);
-  },
-
-  getMoodStats(userId) {
-    return request('/api/mood/stats?userId=' + (userId || 'default'));
+  getCourse(id) {
+    return request(`/courses/${id}`);
   },
 
   // 用户
-  register(data) {
-    return request('/api/users/register', 'POST', data);
+  register(username, password, nickname) {
+    return request('/users/register', 'POST', { username, password, nickname });
   },
-
-  login(data) {
-    return request('/api/users/login', 'POST', data);
+  login(username, password) {
+    return request('/users/login', 'POST', { username, password });
   },
 
   // 健康检查
   healthCheck() {
-    return request('/api/health');
+    return request('/health');
   }
 };
-
-module.exports = api;

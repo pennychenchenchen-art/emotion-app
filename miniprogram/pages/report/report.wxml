@@ -1,0 +1,41 @@
+<view class="container">
+  <view class="empty-state" wx:if="{{loading}}">
+    <view class="emoji">⏳</view>
+    <view>正在生成报告...</view>
+  </view>
+
+  <block wx:if="{{!loading && report}}">
+    <!-- 报告标题 -->
+    <view class="report-header">
+      <text class="report-title">{{report.title}}</text>
+      <text class="report-subtitle">{{report.subtitle}}</text>
+      <view class="report-meta">
+        <text>基于 {{report.recordsCount}} 条记录</text>
+      </view>
+    </view>
+
+    <!-- 报告内容 -->
+    <view class="report-section {{item.type}}" wx:for="{{report.sections}}" wx:key="title">
+      <view class="section-icon" wx:if="{{item.type === 'reflection'}}">💡</view>
+      <view class="section-icon" wx:if="{{item.type === 'insight'}}">🔍</view>
+      <view class="section-icon" wx:if="{{item.type === 'belief'}}">🧬</view>
+      <view class="section-icon" wx:if="{{item.type === 'fear'}}">🌑</view>
+      <view class="section-icon" wx:if="{{item.type === 'guide'}}">🚀</view>
+      <view class="section-icon" wx:if="{{item.type === 'body'}}">🫀</view>
+      <view class="section-icon" wx:if="{{item.type === 'pattern'}}">🔄</view>
+      <view class="section-icon" wx:if="{{item.type === 'summary'}}">📋</view>
+
+      <text class="section-title">{{item.title}}</text>
+      <text class="section-content">{{item.content}}</text>
+
+      <!-- 实修陪跑引导 -->
+      <view class="coaching-cta" wx:if="{{item.action && item.action.type === 'coaching'}}">
+        <view class="coaching-card">
+          <text class="coaching-title">{{item.action.label}}</text>
+          <text class="coaching-desc">{{item.action.description}}</text>
+          <button class="btn-primary" style="margin-top: 24rpx;">了解详情</button>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

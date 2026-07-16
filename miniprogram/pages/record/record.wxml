@@ -1,0 +1,72 @@
+<view class="container">
+  <!-- 21天进度 -->
+  <view class="card" wx:if="{{hasCycle}}">
+    <view class="progress-header">
+      <text class="progress-title">21天情绪觉察之旅</text>
+      <text class="progress-day">第 {{cycle.currentDay}} / 21 天</text>
+    </view>
+    <view class="progress-bar" style="margin: 20rpx 0;">
+      <view class="progress-fill" style="width: {{(cycle.currentDay / 21) * 100}}%"></view>
+    </view>
+    <view class="milestones">
+      <view class="milestone {{cycle.currentDay >= 7 ? 'unlocked' : ''}}">
+        <text class="ms-icon">{{cycle.currentDay >= 7 ? '✅' : '🔒'}}</text>
+        <text class="ms-label">7天</text>
+      </view>
+      <view class="milestone {{cycle.currentDay >= 14 ? 'unlocked' : ''}}">
+        <text class="ms-icon">{{cycle.currentDay >= 14 ? '✅' : '🔒'}}</text>
+        <text class="ms-label">14天</text>
+      </view>
+      <view class="milestone {{cycle.currentDay >= 21 ? 'unlocked' : ''}}">
+        <text class="ms-icon">{{cycle.currentDay >= 21 ? '✅' : '🔒'}}</text>
+        <text class="ms-label">21天</text>
+      </view>
+    </view>
+    <view class="record-count">已记录 {{cycle.recordsThisCycle || 0}} 次</view>
+  </view>
+
+  <!-- 未开始旅程 -->
+  <view class="card start-card" wx:if="{{!hasCycle && !loading}}">
+    <view class="start-emoji">🌱</view>
+    <view class="start-title">开启你的情绪觉察之旅</view>
+    <view class="start-desc">21天，每天1元，每2小时一次觉察提醒。从记录情绪开始，发现你的行为模式，挖掘深层信念。</view>
+    <button class="btn-primary" bindtap="startJourney">立即开始 21 天旅程</button>
+  </view>
+
+  <!-- 记录按钮 -->
+  <button class="btn-record" bindtap="goRecord" wx:if="{{hasCycle}}">
+    <text class="btn-record-icon">✍️</text>
+    <text class="btn-record-text">记录此刻的情绪</text>
+  </button>
+
+  <!-- 今日记录 -->
+  <view class="section-header" wx:if="{{todayRecords.length > 0}}">
+    <text>今日记录</text>
+    <text class="record-count-badge">{{todayRecords.length}} 次</text>
+  </view>
+
+  <view class="today-list" wx:if="{{todayRecords.length > 0}}">
+    <view class="record-item" wx:for="{{todayRecords}}" wx:key="id">
+      <view class="record-item-left">
+        <text class="record-emoji">{{item.familyIcon || '🌀'}}</text>
+      </view>
+      <view class="record-item-center">
+        <text class="record-emotion">{{item.emotion}}</text>
+        <text class="record-trigger" wx:if="{{item.trigger}}">{{item.trigger}}</text>
+      </view>
+      <view class="record-item-right">
+        <view class="intensity-badge" style="background: {{item.familyColor || '#6C5CE7'}}">
+          <text>{{item.intensity}}</text>
+        </view>
+        <text class="record-time">{{item.timestamp}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{hasCycle && todayRecords.length === 0 && !loading}}">
+    <view class="emoji">📝</view>
+    <view>今天还没有记录</view>
+    <view class="text-muted" style="margin-top: 12rpx;">点击上方按钮，记录你此刻的情绪</view>
+  </view>
+</view>

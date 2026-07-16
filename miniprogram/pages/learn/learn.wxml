@@ -1,0 +1,33 @@
+<view class="container">
+  <view class="page-header">
+    <text class="page-title">情绪认知</text>
+    <text class="page-desc">了解情绪背后的科学，让你的觉察更有深度</text>
+  </view>
+
+  <view class="empty-state" wx:if="{{loading}}">
+    <view class="emoji">⏳</view>
+    <view>加载课程中...</view>
+  </view>
+
+  <view class="course-list" wx:if="{{!loading && courses.length > 0}}">
+    <view class="course-card" wx:for="{{courses}}" wx:key="id" data-id="{{item.id}}" bindtap="goCourse">
+      <view class="course-cover" style="background: {{item.color}};">
+        <text class="course-emoji">{{item.cover}}</text>
+      </view>
+      <view class="course-info">
+        <view class="course-tags">
+          <text class="course-level">{{item.level}}</text>
+          <text class="course-duration">{{item.duration}}</text>
+        </view>
+        <text class="course-title">{{item.title}}</text>
+        <text class="course-subtitle">{{item.subtitle}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{!loading && courses.length === 0}}">
+    <view class="emoji">📚</view>
+    <view>课程加载失败</view>
+    <view class="text-muted" style="margin-top: 12rpx;">请检查网络连接</view>
+  </view>
+</view>

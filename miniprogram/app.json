@@ -1,30 +1,37 @@
 {
   "pages": [
-    "pages/index/index",
+    "pages/record/record",
+    "pages/record-detail/record-detail",
+    "pages/insights/insights",
+    "pages/report/report",
+    "pages/learn/learn",
     "pages/course-detail/course-detail",
-    "pages/mood/mood",
     "pages/profile/profile"
   ],
   "window": {
-    "navigationBarBackgroundColor": "#6C5CE7",
-    "navigationBarTextStyle": "white",
-    "navigationBarTitleText": "情绪认知课堂",
-    "backgroundColor": "#F5F6FA",
-    "backgroundTextStyle": "dark"
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "情绪觉察",
+    "backgroundColor": "#F8F9FA",
+    "enablePullDownRefresh": false
   },
   "tabBar": {
     "color": "#999999",
     "selectedColor": "#6C5CE7",
-    "backgroundColor": "#ffffff",
-    "borderStyle": "black",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
     "list": [
       {
-        "pagePath": "pages/index/index",
-        "text": "课程"
+        "pagePath": "pages/record/record",
+        "text": "记录"
       },
       {
-        "pagePath": "pages/mood/mood",
-        "text": "情绪"
+        "pagePath": "pages/insights/insights",
+        "text": "觉察"
+      },
+      {
+        "pagePath": "pages/learn/learn",
+        "text": "学习"
       },
       {
         "pagePath": "pages/profile/profile",
