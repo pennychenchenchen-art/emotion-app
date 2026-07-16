@@ -1,4 +1,8 @@
 <view class="container">
+  <!-- 版本标记 v3 - 用于确认代码已更新 -->
+  <view style="background: #6C5CE7; color: #fff; padding: 12rpx 24rpx; border-radius: 12rpx; text-align: center; font-size: 24rpx; margin-bottom: 20rpx;">
+    🎯 情绪觉察工具 v3.0 · -12到+12情绪量表版
+  </view>
   <!-- 21天进度 -->
   <view class="card" wx:if="{{hasCycle}}">
     <view class="progress-header">

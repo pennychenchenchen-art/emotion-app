@@ -39,7 +39,10 @@ Page({
 
   goRecord() {
     if (!app.globalData.userInfo) {
-      wx.navigateTo({ url: '/pages/profile/profile' });
+      wx.showToast({ title: '请先登录', icon: 'none' });
+      setTimeout(() => {
+        wx.switchTab({ url: '/pages/profile/profile' });
+      }, 800);
       return;
     }
     wx.navigateTo({ url: '/pages/record-detail/record-detail' });
@@ -47,10 +50,14 @@ Page({
 
   startJourney() {
     if (!app.globalData.userInfo) {
-      wx.navigateTo({ url: '/pages/profile/profile' });
+      wx.showToast({ title: '请先登录', icon: 'none' });
+      setTimeout(() => {
+        wx.switchTab({ url: '/pages/profile/profile' });
+      }, 800);
       return;
     }
-    wx.navigateTo({ url: '/pages/profile/profile' });
+    // 已登录，直接跳到「我的」页面开始旅程
+    wx.switchTab({ url: '/pages/profile/profile' });
   },
 
   onPullDownRefresh() {
